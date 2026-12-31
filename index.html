@@ -60,22 +60,27 @@ button,input{font:inherit;color:inherit}
 .days .today::after{content:"";display:inline-block;width:.4rem;height:.4rem;border-radius:50%;background:var(--plate);margin-left:.3rem;vertical-align:middle}
 
 section{padding-top:2.25rem}
-.day-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;border-bottom:3px solid var(--ink);padding-bottom:.5rem}
+.day-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
 .day-head h2{font-size:2.1rem}
 .day-head .focus{font-size:.9375rem;color:var(--iron);margin-top:.3rem}
 .day-head .count{font-stretch:70%;font-weight:800;font-size:1.0625rem;white-space:nowrap;font-variant-numeric:tabular-nums}
 .restday{margin-top:.9rem;font-size:.9375rem;color:var(--iron)}
 
+.list{background:var(--surface);margin-top:1rem}
 .ex{border-bottom:1px solid var(--line)}
-.ex>button{width:100%;display:flex;align-items:center;gap:.75rem;background:none;border:0;text-align:left;padding:.95rem 0;cursor:pointer;min-height:44px}
-.ex .thumb{flex:none;width:3.75rem;background:var(--ink)}
-.ex .thumb img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.ex .name{flex:1;font-weight:650;font-size:1.0625rem;line-height:1.25}
-.ex .note{display:block;font-weight:400;font-size:.8125rem;color:var(--iron);margin-top:.15rem}
-.ex .dose{font-stretch:70%;font-weight:800;font-size:1.25rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ex.done .name{color:var(--iron);text-decoration:line-through;text-decoration-thickness:1px}
-.ex.pri>button{box-shadow:inset 5px 0 0 var(--plate);padding-left:.75rem}
-.panel{background:var(--surface);padding:1.1rem 1rem 1.25rem;margin-bottom:1rem}
+.ex:last-child{border-bottom:0}
+.ex>button{width:100%;display:grid;grid-template-columns:4rem 1fr auto 1rem;align-items:center;gap:.75rem;background:none;border:0;text-align:left;padding:.75rem;cursor:pointer;min-height:44px}
+.ex .thumb{background:var(--ink)}
+.ex .thumb img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.ex .name{font-weight:650;font-size:1rem;line-height:1.25}
+.ex .note{display:block;font-weight:400;font-size:.8125rem;color:var(--iron);margin-top:.2rem}
+.ex .dose{font-stretch:70%;font-weight:800;font-size:1.1875rem;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;line-height:1.1}
+.ex .dose small{display:block;font-stretch:100%;font-weight:400;font-size:.75rem;color:var(--iron)}
+.ex .chev{width:1rem;height:1rem;transition:transform .15s}
+.ex>button[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.ex.done .name{color:var(--iron)}
+.ex.done .dose::before{content:"Hecho";display:block;font-stretch:100%;font-weight:600;font-size:.75rem;color:var(--cobalt)}
+.panel{padding:.25rem .75rem 1.25rem}
 .panel[hidden]{display:none}
 .panel h3{font-stretch:70%;font-weight:800;font-size:1.0625rem;margin:1.1rem 0 .35rem}
 .panel h3:first-child{margin-top:0}
@@ -88,7 +93,7 @@ section{padding-top:2.25rem}
 .sets{display:grid;gap:.4rem}
 .set{display:grid;grid-template-columns:4.4rem 1fr 1fr 2.75rem;gap:.4rem;align-items:center}
 .set span{font-size:.875rem;color:var(--iron)}
-.set input[type=number]{width:100%;min-width:0;height:2.75rem;border:1px solid var(--line);background:var(--chalk);padding:0 .6rem;font-variant-numeric:tabular-nums;border-radius:0}
+.set input[type=number]{width:100%;min-width:0;height:2.75rem;border:1px solid var(--line);background:var(--surface);padding:0 .6rem;font-variant-numeric:tabular-nums;border-radius:0}
 .set input[type=checkbox]{width:2.75rem;height:2.75rem;margin:0;accent-color:var(--cobalt)}
 .sets-hint{font-size:.8125rem;color:var(--iron);margin-top:.5rem}
 .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
@@ -96,21 +101,21 @@ section{padding-top:2.25rem}
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 
 /* Reglas */
-.block h2{font-size:2.1rem;border-bottom:3px solid var(--ink);padding-bottom:.5rem}
+.block h2{font-size:2.1rem}
 .rules{display:grid;gap:1.25rem;margin-top:1.25rem}
 .rules h3{font-stretch:70%;font-weight:800;font-size:1.25rem;line-height:1.15}
 .rules p{margin-top:.25rem;max-width:38rem}
-.new{background:var(--plate);font-stretch:75%;font-weight:700;font-size:.8125rem;padding:.05rem .35rem;margin-left:.4rem;vertical-align:middle}
+
 
 /* Leyenda y volumen */
 .legend{margin-top:1.25rem;display:grid;gap:1rem}
 .legend dt{font-stretch:70%;font-weight:800;font-size:1.25rem;line-height:1.15}
 .legend dd{margin:.2rem 0 0;max-width:38rem}
-.swatch{display:inline-block;width:.45rem;height:1.1rem;background:var(--plate);vertical-align:-.15rem;margin-right:.4rem}
+
 .vol{margin-top:1.25rem;display:grid;gap:.4rem}
 .vol div{display:grid;grid-template-columns:9.5rem 1fr 1.6rem;gap:.6rem;align-items:center;font-size:.9375rem}
 .vol i{display:block;height:1rem;background:var(--ink)}
-.vol .p i{background:var(--plate)}
+.vol .p i{background:var(--cobalt)}
 .vol b{text-align:right;font-variant-numeric:tabular-nums}
 .vol-note{margin-top:.9rem;font-size:.875rem;color:var(--iron);max-width:38rem}
 footer a{color:inherit}
@@ -125,7 +130,7 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 @media (min-width:40rem){
   .panel .pair{grid-template-columns:1fr 1fr}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.timer{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.timer,.ex .chev{transition:none}}
 </style>
 </head>
 <body>
@@ -150,7 +155,6 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       <div><dt>Repeticiones en recámara</dt><dd>Las que podrías haber hecho todavía al terminar la serie. Una o dos en recámara significa parar cuando te quedan una o dos buenas.</dd></div>
       <div><dt>Compuesto y aislamiento</dt><dd>Un compuesto mueve varias articulaciones, como el jalón o el press. Un aislamiento mueve una sola, como las elevaciones laterales.</dd></div>
       <div><dt>A1 y A2, B1 y B2</dt><dd>Superseries del miércoles: haz una serie de A1, descansa de 60 a 90 segundos, haz una de A2, descansa y repite. Luego lo mismo con B1 y B2.</dd></div>
-      <div><dt><span class="swatch"></span>Franja amarilla</dt><dd>Ejercicio de un músculo prioritario del plan: dorsal ancho o deltoides lateral. Si un día vas justo de tiempo, estos no se recortan.</dd></div>
       <div><dt>Fotos y mapa muscular</dt><dd>Cada ejercicio tiene dos fotos, al inicio y al final del movimiento, y un cuerpo con el músculo principal en azul oscuro y los secundarios en azul claro.</dd></div>
     </dl>
   </section>
@@ -162,8 +166,8 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
       <div><h3>Intensidad</h3><p>En los ejercicios compuestos deja 1 o 2 repeticiones en recámara. En los aislamientos lleva la última serie cerca del fallo, con 0 o 1 en recámara.</p></div>
       <div><h3>Descansos</h3><p>De 2 a 3 minutos en los compuestos. De 60 a 90 segundos en los aislamientos y entre las superseries A1/A2 y B1/B2 del miércoles.</p></div>
       <div><h3>Progresión en compuestos</h3><p>Cuando completes el máximo del rango en todas las series con buena técnica, sube de 1 a 2,5 kg en la siguiente sesión. En hack, prensa, peso muerto rumano y hip thrust puedes subir hasta 5 kg.</p></div>
-      <div><h3>Progresión en aislamientos<span class="new">Nuevo</span></h3><p>No subas peso al llegar al tope. Primero añade 1 o 2 repeticiones por encima del rango en todas las series. Solo entonces sube el menor incremento disponible y vuelve al mínimo del rango.</p></div>
-      <div><h3>Semana de descarga<span class="new">Nuevo</span></h3><p>Cada 6 a 8 semanas, o si te estancas dos semanas seguidas en varios ejercicios, haz una semana con la mitad de las series, el mismo peso y lejos del fallo.</p></div>
+      <div><h3>Progresión en aislamientos</h3><p>No subas peso al llegar al tope. Primero añade 1 o 2 repeticiones por encima del rango en todas las series. Solo entonces sube el menor incremento disponible y vuelve al mínimo del rango.</p></div>
+      <div><h3>Semana de descarga</h3><p>Cada 6 a 8 semanas, o si te estancas dos semanas seguidas en varios ejercicios, haz una semana con la mitad de las series, el mismo peso y lejos del fallo.</p></div>
       <div><h3>Pierna en mantenimiento</h3><p>El volumen de cuádriceps, isquiosurales y glúteo sostiene lo que tienes, no lo hace crecer. Revisa el reparto tras 8 a 12 semanas.</p></div>
     </div>
   </section>
@@ -171,7 +175,7 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
   <section class="block" id="volumen">
     <h2 class="cond">Series por semana</h2>
     <div class="vol" id="vol"></div>
-    <p class="vol-note">Series directas de cada grupo muscular, 92 en total. Glúteo, aductor y deltoides anterior suman 6 entre los tres. El trapecio superior no tiene trabajo directo.</p>
+    <p class="vol-note">Series directas de cada grupo muscular, 92 en total. En azul, las dos prioridades del plan: dorsal ancho y deltoides lateral. Glúteo, aductor y deltoides anterior suman 6 entre los tres. El trapecio superior no tiene trabajo directo.</p>
   </section>
 
   <footer>Tus pesos se guardan solo en este navegador. Si borras sus datos o cambias de teléfono, se pierden.<br><br>Fotos: <a href="https://github.com/yuhonas/free-exercise-db">Free Exercise DB</a>, publicadas por su autor como dominio público. Mapa muscular: react-body-highlighter, licencia MIT, © 2020 GV79.</footer>
@@ -320,16 +324,18 @@ function show(i){
   head.append(left,el("span","count",d.ex.reduce((a,e)=>a+e.s,0)+" series"));
   plan.append(head);
   if(todayIdx<0) plan.append(el("p","restday","Hoy es día de descanso. Este es el entrenamiento del "+d.d.toLowerCase()+"."));
-  d.ex.forEach(e=>plan.append(exercise(e,i===todayIdx)));
+  const list=el("div","list");d.ex.forEach(e=>list.append(exercise(e,i===todayIdx)));plan.append(list);
   store.set("fv-tab",i);
 }
 
 function exercise(e,isToday){
-  const box=el("div","ex"+(e.pri?" pri":"")), btn=el("button"), pid="p-"+e.id;
+  const box=el("div","ex"), btn=el("button"), pid="p-"+e.id;
   btn.type="button";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",pid);
-  const nm=el("span","name",e.n); if(e.note) nm.append(el("span","note",e.note));
+  const nm=el("span","name",e.n); nm.append(el("span","note",e.m));
   const th=el("span","thumb");th.append(photo(e.id,1));
-  btn.append(th,nm,el("span","dose",e.s+" × "+e.r));
+  const dose=el("span","dose",e.s+" × "+e.r); if(e.id==="bulgara") dose.append(el("small","","por pierna"));
+  const cv=el("span");cv.innerHTML='<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  btn.append(th,nm,dose,cv.firstChild);
   const p=el("div","panel");p.id=pid;p.hidden=true;
   btn.onclick=()=>{p.hidden=!p.hidden;btn.setAttribute("aria-expanded",!p.hidden);if(!p.hidden&&!p.firstChild)fill(p,e,box,isToday)};
   box.append(btn,p); mark(box,e); return box;
@@ -339,7 +345,7 @@ function mark(box,e){box.classList.toggle("done",(done[e.id]||[]).filter(Boolean
 function fill(p,e,box,isToday){
   const M=MUS[e.id], fr=el("div","frames");
   ["Inicio","Final"].forEach((c,k)=>{const f=el("figure");f.append(photo(e.id,k,c+" de "+e.n.replace(/^[AB]\d\.\s*/,"")),el("figcaption","",c));fr.append(f)});
-  p.append(fr); if(VAR[e.id]) p.append(el("p","frames-note",VAR[e.id]));
+  p.append(fr); const nt=[e.note&&e.id!=="bulgara"?e.note.charAt(0).toUpperCase()+e.note.slice(1)+".":"",VAR[e.id]||""].filter(Boolean).join(" "); if(nt) p.append(el("p","frames-note",nt));
   const mu=el("div","muscles"), vw=el("div","views"), dl=el("dl");
   vw.innerHTML="<div>"+bodymap("a",M[0],M[1])+"Frente</div><div>"+bodymap("p",M[0],M[1])+"Espalda</div>";
   vw.setAttribute("role","img");vw.setAttribute("aria-label","Mapa del cuerpo. Principal: "+M[2]+(M[3]?". Secundario: "+M[3]:""));
