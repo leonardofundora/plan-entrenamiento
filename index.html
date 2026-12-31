@@ -22,14 +22,19 @@ a{color:inherit}
 .cond,h2,h3{font-stretch:80%;font-weight:800;line-height:1.1;letter-spacing:-.01em}
 
 /* Cabecera */
-.hero{padding:1.5rem 0 1rem}
-.hero h1{font-size:2rem;font-stretch:80%;font-weight:900;line-height:1;letter-spacing:-.02em}
-.hero .lede{margin-top:.35rem;color:var(--muted);font-size:.9375rem}
-.hoy{margin-top:1.1rem;border-radius:22px;overflow:hidden;min-height:13.5rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.9rem;padding:1.1rem;background-color:var(--surface);background-size:cover;background-position:center 30%}
-.hoy .when{font-size:.875rem;color:#D5DEEA}
-.hoy .what{font-size:1.75rem;font-stretch:80%;font-weight:900;line-height:1.05;margin-top:.15rem;letter-spacing:-.02em}
-.hoy .meta{font-size:.875rem;color:#D5DEEA;margin-top:.3rem}
-.hoy button{align-self:flex-start;background:var(--plate);color:var(--ink);border:0;border-radius:12px;min-height:2.75rem;padding:0 1.15rem;font-weight:700;cursor:pointer}
+.hero{padding:.9rem 0 1rem}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;white-space:nowrap;font-size:1rem;font-weight:700;font-stretch:100%;letter-spacing:0;line-height:1.2}
+.brand svg{width:2.1rem;height:2.1rem;flex:none}
+.top .date{font-size:.875rem;color:var(--muted);white-space:nowrap}
+.hoy{margin-top:.9rem;border-radius:24px;overflow:hidden;min-height:22rem;display:flex;flex-direction:column;justify-content:flex-end;padding:1.1rem;background-color:var(--surface);background-size:cover;background-position:center 20%}
+.hoy .tag{align-self:flex-start;background:var(--plate);color:var(--ink);border-radius:999px;padding:.1rem .65rem;font-size:.75rem;font-weight:700}
+.hoy .what{font-size:2rem;font-stretch:80%;font-weight:900;line-height:1.02;letter-spacing:-.02em;margin-top:.55rem}
+.hoy .focus{font-size:.9375rem;color:#D5DEEA;margin-top:.35rem}
+.hoy .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1rem;padding-top:.85rem;border-top:1px solid rgba(255,255,255,.18)}
+.hoy .stats b{display:block;font-size:1.5rem;font-stretch:80%;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.hoy .stats span{display:block;font-size:.75rem;color:#C3CCD8;margin-top:.2rem}
+.hoy button{margin-top:1rem;width:100%;background:var(--plate);color:var(--ink);border:0;border-radius:14px;min-height:3rem;font-weight:700;font-size:1rem;cursor:pointer}
 
 /* Días */
 .days{position:sticky;top:0;z-index:5;background:rgba(10,20,32,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -124,7 +129,7 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-
 .timer .what{font-size:.8125rem;line-height:1.2;flex:1}
 .timer .btn{background:var(--ink);color:#fff}
 @media (min-width:40rem){
-  .hero h1{font-size:2.5rem}.hoy{min-height:16rem;padding:1.5rem}
+  .hoy{min-height:26rem;padding:1.75rem}.hoy .what{font-size:2.75rem}.hoy button{width:auto;padding:0 2rem;align-self:flex-start}.hoy .stats{max-width:26rem}
   .panel .pair,.legend,.rules{grid-template-columns:1fr 1fr}
   .muscles{grid-template-columns:11rem 1fr}
 }
@@ -135,8 +140,10 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-
 
 <header class="hero">
   <div class="wrap">
-    <h1>Guía del plan</h1>
-    <p class="lede">Cinco días, 31 ejercicios, con fotos y técnica de cada uno.</p>
+    <div class="top">
+      <h1 class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#3D6EF7"/><path d="M13 20h14M10 15v10M13.5 12.5v15M26.5 12.5v15M30 15v10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Plan de entrenamiento</h1>
+      <span class="date" id="date"></span>
+    </div>
     <div class="hoy" id="today"></div>
   </div>
 </header>
@@ -307,11 +314,13 @@ const tabs=document.getElementById("tabs"), plan=document.getElementById("plan")
 let logs=store.get("fv-logs",{}), done=store.get("fv-done-"+todayKey,{});
 DAYS.forEach((d,i)=>{const b=el("button",i===todayIdx?"today":"",d.d.slice(0,3));b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-label",d.d+(i===todayIdx?", hoy":""));b.onclick=()=>show(i);tabs.append(b)});
 
-{const T=document.getElementById("today"), box=el("div"), go=el("button"), i=todayIdx>=0?todayIdx:0, d=DAYS[i];
-  const fecha=now.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
-  box.append(el("p","when",todayIdx>=0?"Hoy, "+fecha:"Hoy descansas. El lunes toca"),el("p","what",d.t),el("p","meta",d.ex.length+" ejercicios, "+d.ex.reduce((a,e)=>a+e.s,0)+" series"));
-  T.style.backgroundImage="linear-gradient(180deg,rgba(10,20,32,.15) 0%,rgba(10,20,32,.6) 45%,rgba(10,20,32,.96) 100%),url("+IMG[d.ex[0].id][1]+")";
-  go.type="button";go.textContent="Ver el entrenamiento";go.onclick=()=>{show(i);document.querySelector(".days").scrollIntoView()};T.append(box,go)}
+{const T=document.getElementById("today"), go=el("button"), i=todayIdx>=0?todayIdx:0, d=DAYS[i];
+  const f=now.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});const fc=now.toLocaleDateString("es",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"");document.getElementById("date").textContent=fc.charAt(0).toUpperCase()+fc.slice(1);
+  const series=d.ex.reduce((a,e)=>a+e.s,0), mins=Math.round((d.ex.reduce((a,e)=>a+e.s*(e.k==="c"?3.5:2.25),0)+8)/5)*5;
+  const st=el("div","stats");[[d.ex.length,"ejercicios"],[series,"series"],[mins,"minutos aprox."]].forEach(([n,t])=>{const c=el("div");c.append(el("b","",n),el("span","",t));st.append(c)});
+  T.style.backgroundImage="linear-gradient(180deg,rgba(10,20,32,0) 0%,rgba(10,20,32,.55) 38%,rgba(10,20,32,.97) 78%),url("+IMG[d.ex[0].id][1]+")";
+  go.type="button";go.textContent="Empezar entrenamiento";go.onclick=()=>{show(i);document.querySelector(".days").scrollIntoView()};
+  T.append(el("span","tag",todayIdx>=0?"Hoy":"Descanso. El lunes toca"),el("p","what",d.t),el("p","focus",d.f),st,go)}
 const vol=document.getElementById("vol");
 VOL.forEach(([n,v,p])=>{const r=el("div",p?"p":""),bar=el("i");bar.style.width=(v/13*100)+"%";const c=el("span");c.append(bar);r.append(el("span","",n),c,el("b","",v));vol.append(r)});
 
