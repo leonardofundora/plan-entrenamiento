@@ -64,6 +64,7 @@ a{color:var(--blue);text-decoration:none}
 .ex .name{display:block;font-size:1.0625rem;font-weight:600;line-height:1.25;letter-spacing:-.02em}
 .ex .sub{display:block;font-size:.8125rem;color:var(--ter);margin-top:.15rem}
 .ex .sub .p{color:var(--blue);font-weight:500}
+.nw{white-space:nowrap}
 .dose{text-align:right;white-space:nowrap;line-height:1}
 .dose b{display:block;font-size:1.5rem;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .dose small{display:block;font-size:.6875rem;color:var(--ter);margin-top:.2rem}
@@ -141,8 +142,10 @@ footer{margin:2rem .25rem 0;font-size:.6875rem;color:var(--ter);line-height:1.5}
 footer a{color:inherit;text-decoration:underline}
 
 /* Temporizador */
-.timer{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:30;width:min(21rem,calc(100% - 2rem));border-radius:980px;transform:translate(-50%,180%);transition:transform .45s var(--ease);overflow:hidden}
-.timer.on{transform:translate(-50%,0)}
+.timer{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:30;width:min(21rem,calc(100% - 2rem));border-radius:980px;transform:translate(-50%,calc(100% + 2rem));opacity:0;visibility:hidden;pointer-events:none;transition:transform .45s var(--ease),opacity .3s,visibility 0s .45s;overflow:hidden}
+.timer.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .45s var(--ease),opacity .3s,visibility 0s}
+/* En el móvil, por encima de la barra flotante del navegador */
+@media (hover:none) and (pointer:coarse){.timer{bottom:calc(4.75rem + env(safe-area-inset-bottom))}}
 .timer .row{display:flex;align-items:center;gap:.7rem;padding:.4rem .4rem .4rem 1.1rem}
 .timer .clock{font-size:1.6rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .timer .what{font-size:.75rem;color:var(--sec);flex:1;line-height:1.2}
@@ -383,7 +386,7 @@ function exercise(e,inGroup){
   btn.type="button";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",pid);
   const th=el("span","thumb");th.append(photo(e.id,1));
   const nm=el("span");nm.append(el("span","name",(m?m[1]+m[2]+" · ":"")+clean(e.n)),
-    html("span","sub",e.m+" · "+(e.k==="c"?"compuesto":"aislamiento")+", "+restTxt(e)+(e.pri?' · <span class="p">Prioridad</span>':"")));
+    html("span","sub",e.m+" · "+(e.k==="c"?"compuesto":"aislamiento")+', <span class="nw">'+restTxt(e)+"</span>"+(e.pri?' · <span class="p">Prioridad</span>':"")));
   const dose=html("span","dose","<b>"+e.s+"×"+e.r+"</b><small>"+(e.id==="bulgara"?"reps por pierna":"series × reps")+"</small>");
   btn.append(th,nm,dose);
   const p=el("div","panel");p.id=pid;p.hidden=true;
