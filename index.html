@@ -64,6 +64,7 @@ a{color:var(--blue);text-decoration:none}
 .ex .name{display:block;font-size:1.0625rem;font-weight:600;line-height:1.25;letter-spacing:-.02em}
 .ex .sub{display:block;font-size:.8125rem;color:var(--ter);margin-top:.15rem}
 .ex .sub .p{color:var(--blue);font-weight:500}
+.nw{white-space:nowrap}
 .dose{text-align:right;white-space:nowrap;line-height:1}
 .dose b{display:block;font-size:1.5rem;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .dose small{display:block;font-size:.6875rem;color:var(--ter);margin-top:.2rem}
@@ -385,7 +386,7 @@ function exercise(e,inGroup){
   btn.type="button";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",pid);
   const th=el("span","thumb");th.append(photo(e.id,1));
   const nm=el("span");nm.append(el("span","name",(m?m[1]+m[2]+" · ":"")+clean(e.n)),
-    html("span","sub",e.m+" · "+(e.k==="c"?"compuesto":"aislamiento")+", "+restTxt(e)+(e.pri?' · <span class="p">Prioridad</span>':"")));
+    html("span","sub",e.m+" · "+(e.k==="c"?"compuesto":"aislamiento")+', <span class="nw">'+restTxt(e)+"</span>"+(e.pri?' · <span class="p">Prioridad</span>':"")));
   const dose=html("span","dose","<b>"+e.s+"×"+e.r+"</b><small>"+(e.id==="bulgara"?"reps por pierna":"series × reps")+"</small>");
   btn.append(th,nm,dose);
   const p=el("div","panel");p.id=pid;p.hidden=true;
